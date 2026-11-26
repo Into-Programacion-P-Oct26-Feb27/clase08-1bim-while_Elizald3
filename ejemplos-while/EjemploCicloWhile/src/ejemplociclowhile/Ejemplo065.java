@@ -34,6 +34,8 @@ public class Ejemplo065 {
             reporte = String.format("%s%s\t%s\t%d\n", reporte, pais, 
                     capital, poblacion);
             String salir;
+            entrada.nextLine(); 
+            
             System.out.println("Desea salir del ciclo, ingrese si.");
             salir = entrada.nextLine(); 
             if(salir.equals("si")){ 
