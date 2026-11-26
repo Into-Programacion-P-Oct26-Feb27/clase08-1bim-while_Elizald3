@@ -19,8 +19,8 @@ public class Ejemplo05 {
      */
     public static void main(String[] args) {
         // TODO code application logic here
-
-        Scanner entrada = new Scanner(System.in);
+              
+       Scanner entrada = new Scanner(System.in);
         entrada.useLocale(Locale.US);
 
         int limite = 3;
@@ -28,7 +28,9 @@ public class Ejemplo05 {
         double suma_total = 0;
 
         double promedio_final;
-        double calificacion;
+        double calificacion; 
+        
+        String cadena_final = "las notas ingresadas son:\n";
 
         System.out.println("Ingrese las notas de los estudiantes de su "
                 + "materia");
@@ -36,15 +38,25 @@ public class Ejemplo05 {
         while (contador <= limite) {
             System.out.printf("Ingrese calificación "
                     + "número %d\n", contador);
-            calificacion = entrada.nextDouble();
+            calificacion = entrada.nextDouble(); 
+            cadena_final = String.format("%s%1f\n",cadena_final, calificacion);
             suma_total = suma_total + calificacion;
             // contador
             contador = contador + 1;
+           
         }
+        
+        cadena_final = String.format("%la suma de nota es: %.1f\n",cadena_final, suma_total);
+        promedio_final = suma_total / limite; 
+         cadena_final = String.format("%Promedio es %.2f\n",cadena_final, promedio_final);
 
-        promedio_final = suma_total / limite;
-
-        System.out.printf("El promedio final es %f\n", promedio_final);
+         
+         
+        // System.out.printf("El promedio final es %f\n", promedio_final);
+        System.out.printf("%s\n", cadena_final);
 
     }
 }
+/*
+la cadena final está acumulando todos los procesos para que al final se presenten 
+*/
